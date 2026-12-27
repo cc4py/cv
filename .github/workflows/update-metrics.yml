@@ -18,12 +18,16 @@ jobs:
         run: |
           curl -sfL "https://api.openalex.org/authors/https://orcid.org/0000-0003-0710-3080" \
             -H "User-Agent: mailto:biz4cc@privatemail.com" \
-            | jq --arg updated "$(date -u '+%b %Y')" '{
-                cited_by_count: .cited_by_count,
-                h_index: .summary_stats.h_index,
-                works_count: .works_count,
-                updated: $updated
-              }' > metrics.json
+            | jq -e --arg updated "$(date -u '+%b %Y')" '
+                select(.cited_by_count != null and .summary_stats.h_index != null)
+                | {
+                    cited_by_count: .cited_by_count,
+                    h_index: .summary_stats.h_index,
+                    works_count: .works_count,
+                    updated: $updated
+                  }
+              ' > metrics.json.tmp
+          mv metrics.json.tmp metrics.json
 
       - name: Commit metrics.json if changed
         run: |
