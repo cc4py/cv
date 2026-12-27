@@ -33,4 +33,32 @@ document.addEventListener('DOMContentLoaded', () => {
       window.print();
     });
   }
+
+  // Hydrate citation & h-index metrics from metrics.json
+  fetch('metrics.json', { cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || typeof data.cited_by_count !== 'number') return;
+      const cites = data.cited_by_count.toLocaleString('en-US');
+      const hIndex = String(data.h_index);
+
+      const set = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      set('kpi-citations', cites);
+      set('kpi-citations-detail', cites);
+      set('pub-citations', cites);
+      set('kpi-hindex', hIndex);
+      set('kpi-hindex-detail', hIndex);
+      set('pub-hindex', hIndex);
+      if (data.updated) set('kpi-updated', data.updated);
+    })
+    .catch(() => {
+      // Keep hardcoded HTML fallback values on fetch failure
+    });
+  
 });
+
+
