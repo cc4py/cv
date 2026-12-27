@@ -108,12 +108,22 @@ code {
   font-size: 0.93rem !important;
 }
 
-/* Expanded KPI Grid & Cards */
+/* Expanded KPI Grid & Cards (2 wide x 3 deep) */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin: 1.5rem 0 1.25rem;
+}
+
+/* Optional subtle de-emphasis for the bottom row */
+.kpi-card--secondary {
+  border-top-color: var(--border);
+  background: #fcfdfe;
+}
+
+.kpi-card--secondary .kpi-label {
+  color: var(--muted);
 }
 
 .kpi-card {
