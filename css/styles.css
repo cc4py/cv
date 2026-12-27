@@ -97,6 +97,50 @@ code {
   font-size: 0.96rem;
 }
 
+/* Hero Actions / Buttons */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.25rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-soft);
+}
+
 .header-cta {
   margin-top: 1.25rem !important;
   padding: 0.85rem 1.1rem;
@@ -188,7 +232,7 @@ code {
 
 /* Scope Matrix / Advisory Cards */
 .scope-matrix {
-  margin: 1.5rem 0 2rem;
+  margin: 1.5rem 0 0.5rem;
 }
 
 .scope-grid {
@@ -295,7 +339,79 @@ main section h2 {
   color: var(--text);
 }
 
-/* Work Experience & Education Tables */
+/* Case Study Cards */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.25rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.case-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.case-tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(15, 118, 110, 0.22);
+  border-radius: 999px;
+  padding: 0.16rem 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.case-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.case-card dl {
+  margin: 0;
+  font-size: 0.89rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.case-card dt {
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 0.55rem;
+}
+
+.case-card dt:first-child {
+  margin-top: 0;
+}
+
+.case-card dd {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+/* Work Experience, Model Index & Education Tables */
 .table-responsive {
   width: 100%;
   overflow-x: auto;
@@ -346,6 +462,11 @@ main section h2 {
   color: var(--text);
   font-weight: 600;
   width: 280px;
+}
+
+.model-table tbody td[data-label="Species / System"] {
+  color: var(--text);
+  width: 200px;
 }
 
 .table tbody td ul {
@@ -421,7 +542,7 @@ main section h2 {
   color: var(--muted);
 }
 
-/* Publications Summary & List */
+/* Publications Summary, Filters & List */
 .pub-kpis {
   display: flex;
   flex-wrap: wrap;
@@ -430,7 +551,7 @@ main section h2 {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.85rem 1.15rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.1rem;
   font-size: 0.88rem;
   color: var(--muted);
   box-shadow: var(--shadow);
@@ -438,6 +559,41 @@ main section h2 {
 
 .pub-kpi-item strong {
   color: var(--text);
+}
+
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.filter-chip {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-chip.is-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.pub-year-group[hidden],
+.pub-item[hidden] {
+  display: none !important;
 }
 
 .year-heading {
@@ -520,7 +676,8 @@ main section h2 {
     max-width: 160px;
   }
 
-  .kpi-grid {
+  .kpi-grid,
+  .case-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -528,6 +685,7 @@ main section h2 {
 @media (max-width: 640px) {
   .kpi-grid,
   .scope-grid,
+  .case-grid,
   .ip-grid,
   .capabilities-grid {
     grid-template-columns: 1fr;
@@ -556,7 +714,8 @@ main section h2 {
 
   .table tbody td[data-label="Dates"],
   .table tbody td[data-label="Work"],
-  .table tbody td[data-label="Degree"] {
+  .table tbody td[data-label="Degree"],
+  .model-table tbody td[data-label="Species / System"] {
     width: 100%;
     white-space: normal;
   }
@@ -570,5 +729,129 @@ main section h2 {
     letter-spacing: 0.05em;
     color: var(--accent);
     margin-bottom: 0.25rem;
+  }
+}
+
+/* Print CSS for Clean PDF Export */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in 0.5in;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  .no-print,
+  .hero-actions,
+  .pub-filters,
+  .site-footer {
+    display: none !important;
+  }
+
+  .site-header {
+    max-width: 100%;
+    padding: 0 0 0.75rem;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 1rem;
+    border-bottom: 1.5pt solid #0f766e;
+    margin-bottom: 0.5rem;
+  }
+
+  .responsive {
+    max-width: 110px;
+    box-shadow: none;
+  }
+
+  .site-header .main h1 {
+    font-size: 16pt;
+  }
+
+  .role {
+    font-size: 9.5pt;
+    margin-bottom: 0.5rem;
+  }
+
+  .site-header .main p {
+    font-size: 8.5pt;
+    margin-bottom: 0.45rem;
+  }
+
+  .kpi-grid {
+    gap: 0.45rem;
+    margin: 0.6rem 0;
+  }
+
+  .kpi-card,
+  .scope-card,
+  .case-card,
+  .ip-card,
+  .cap-card,
+  .pub-list > li {
+    box-shadow: none;
+    background: #ffffff;
+    break-inside: avoid;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .kpi-details ul,
+  .scope-card ul,
+  .case-card dl {
+    font-size: 7.8pt;
+  }
+
+  .scope-grid,
+  .case-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+  }
+
+  main {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  main section {
+    padding: 0.65rem 0;
+    border-top: 0.75pt solid #cccccc;
+  }
+
+  main section h2 {
+    font-size: 11pt;
+    margin-bottom: 0.45rem;
+  }
+
+  .table-responsive {
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .table {
+    font-size: 7.8pt;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 0.35rem 0.45rem;
+  }
+
+  .pub-year-group[hidden],
+  .pub-item[hidden] {
+    display: block !important;
+  }
+
+  .pub-list > li {
+    display: list-item !important;
+    margin-bottom: 0.35rem;
+    font-size: 8pt;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
   }
 }
