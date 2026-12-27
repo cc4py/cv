@@ -35,14 +35,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Hydrate citation & h-index metrics from metrics.json
-  fetch('metrics.json', { cache: 'no-cache' })
+  fetch('metrics.json', { cache: 'no-store' })
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
-      if (!data || typeof data.cited_by_count !== 'number') return;
+      if (!data || typeof data.cited_by_count !== 'number' || !Number.isFinite(data.cited_by_count)) {
+        return;
+      }
+
       const cites = data.cited_by_count.toLocaleString('en-US');
-      const hIndex = String(data.h_index);
+      const hIndex =
+        typeof data.h_index === 'number' && Number.isFinite(data.h_index)
+          ? String(data.h_index)
+          : null;
 
       const set = (id, val) => {
+        if (val === null || val === undefined || val === '') return;
         const el = document.getElementById(id);
         if (el) el.textContent = val;
       };
@@ -50,15 +57,16 @@ document.addEventListener('DOMContentLoaded', () => {
       set('kpi-citations', cites);
       set('kpi-citations-detail', cites);
       set('pub-citations', cites);
+
       set('kpi-hindex', hIndex);
       set('kpi-hindex-detail', hIndex);
       set('pub-hindex', hIndex);
-      if (data.updated) set('kpi-updated', data.updated);
+
+      if (typeof data.updated === 'string') {
+        set('kpi-updated', data.updated);
+      }
     })
     .catch(() => {
       // Keep hardcoded HTML fallback values on fetch failure
     });
-  
 });
-
-
