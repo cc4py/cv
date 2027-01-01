@@ -141,6 +141,34 @@ code {
   background: var(--accent-soft);
 }
 
+.gate0-box {
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.gate0-box h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.gate0-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.gate0-meta {
+  margin-top: 0.5rem !important;
+  font-size: 0.85rem !important;
+  color: var(--text) !important;
+}
+
 .header-cta {
   margin-top: 1.25rem !important;
   padding: 0.85rem 1.1rem;
